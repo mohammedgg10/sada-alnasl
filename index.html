@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>صدى النصل</title>
-<meta name="claude:search" content="لعبة صوتية بالعربية تُلعب بالسماعات: محارب ساموراي أعمى يسمع السيف يشق الهواء من ثمانية اتجاهات ويصد الضربة بسحب الإصبع أو بتحريك الجوال. شاشة سوداء أثناء القتال، نقاط وسلسلة صد وموجات تزداد صعوبة. Blind samurai audio game, binaural parry rhythm game.">
+<meta name="claude:search" content="لعبة صوتية بالعربية تُلعب بالسماعات: محارب ساموراي أعمى يسمع السيف يشق الهواء من ثمانية اتجاهات ويصد الضربة بسحب الإصبع أو تحريك الجوال أو الماوس أو لوحة المفاتيح. شاشة سوداء أثناء القتال، نقاط وسلسلة صد وموجات تزداد صعوبة. Blind samurai audio game, binaural parry rhythm game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Rakkas&display=swap">
@@ -37,6 +37,7 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 .seg button[aria-pressed=true]{background:var(--bone);color:var(--ink);font-weight:700}
 .deck .go{width:100%}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#how{text-align:center;margin:0 0 14px;color:#cfc6b9}
 .note{color:var(--dim);font-size:15px;text-align:center;margin-top:14px}
 #warn{background:var(--deep);padding:12px 14px;border-radius:4px;margin-bottom:12px;font-size:16px}
 </style>
@@ -78,9 +79,10 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 </section>
 <section class="deck"><div class="in">
 <div id="warn" role="alert" hidden></div>
-<div class="seg" role="group" aria-label="طريقة الصد"><button id="mSwipe" aria-pressed="true">سحب الإصبع</button><button id="mMotion" aria-pressed="false">تحريك الجوال</button></div>
+<div class="seg" role="group" aria-label="طريقة الصد"><button id="m0" aria-pressed="true">سحب الإصبع</button><button id="m1" aria-pressed="false">تحريك الجوال</button></div>
+<p id="how">اسحب إصبعك بسرعة نحو جهة الضربة.</p>
 <button class="go" id="start">ابدأ القتال</button>
-<div class="two"><button class="line" id="train">تدريب</button><button class="line" id="calib">ضبط السماعة</button></div>
+<div class="two"><button class="line" id="train">تدريب</button><button class="line" id="calib">ضبط التوقيت</button></div>
 <p class="note">البس السماعة، يمينها على أذنك اليمنى<br><span id="info"></span></p>
 </div></section>
 
@@ -119,10 +121,11 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 <section class="rules"><div class="in">
 <h2>قانون الصد</h2>
 <ul>
-<li><b>الاتجاه:</b> اسحب نحو الجهة التي تأتي منها الضربة. أعلى الشاشة أمامك وأسفلها خلفك.</li>
+<li><b>الاتجاه:</b> <span id="rDir">اسحب نحو الجهة التي تأتي منها الضربة.</span> أعلى الشاشة أمامك وأسفلها خلفك.</li>
 <li><b>التوقيت:</b> خطوة، ثم اندفاع مع صفير النصل، ثم الضربة. المسافات بين الثلاثة متساوية، فصُدّ على الثالثة.</li>
 <li><b>محاولة واحدة:</b> لكل ضربة صدة واحدة. إن بكّرت أو انحرفت أصابتك.</li>
 <li><b>الدقة نقاط:</b> كلما اقتربت من لحظة الارتطام ومن زاويتها زادت نقاطك. ثماني صدات مثالية متتالية تعيد لك جرحًا.</li>
+<li id="rKeys" hidden><b>لوحة المفاتيح:</b> الأسهم أو <bdi>W A S D</bdi> للجهات الأربع، و<bdi>Q E Z C</bdi> للجهات المائلة، و<bdi>Enter</bdi> للبدء، و<bdi>Esc</bdi> للإيقاف. تعمل مع أي طريقة تختارها.</li>
 </ul>
 <p class="cred">الاتجاهات الصوتية مبنية على قياسات MIT KEMAR (غاردنر ومارتن، 1994). التسجيلات برخصة CC0 من Freesound وOpenGameArt وKenney، والتحام السيوف بتسجيل Fenodyrie.</p>
 </div></section>
@@ -139,8 +142,16 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 #plotT{width:min(86vw,320px);margin-top:18px}
 .lid{position:fixed;inset-inline:0;height:51%;background:#000;z-index:20;transform:scaleY(0);transition:transform .45s cubic-bezier(.7,0,.3,1);pointer-events:none}
 #l1{top:0;transform-origin:top}#l2{bottom:0;transform-origin:bottom}.shut .lid{transform:none}
-#setup h2{font-size:36px}#setup p{max-width:34ch;margin-top:12px;color:#cfc6b9}
-#beats{display:flex;gap:9px;margin:30px 0;height:44px;align-items:center;direction:rtl}#beats i{width:8px;height:26px;background:#2a2321;transform:skewX(-14deg)}#beats i.y{background:var(--bone);height:40px}
+#setup{touch-action:none;overflow-y:auto;justify-content:safe center}
+#setup h2{font-size:38px;margin-top:4px}#setup p{max-width:36ch;margin-top:10px;color:#e0d7ca}
+#sS{color:var(--dim)}#setup #sN{color:var(--dim);font-size:15px}
+#demo{width:min(78vw,300px);height:auto;margin-top:14px;overflow:visible}
+#num{font:400 92px/1 Rakkas,serif;height:96px;margin-top:22px}
+#beats{display:flex;gap:9px;margin:18px 0 6px;height:44px;align-items:center;direction:rtl}#beats i{width:10px;height:26px;background:#3a312d;transform:skewX(-14deg)}#beats i.y{background:var(--bone);height:42px}
+#setup .acts{margin-top:22px;display:flex;flex-wrap:wrap}#sGo{flex:1 1 100%}#sK,#sX{flex:1 1 auto}
+@media(max-height:680px){#demo{width:180px;margin-top:8px}#setup h2{font-size:32px}#setup .acts{margin-top:14px}#num{font-size:70px;height:74px;margin-top:10px}}
+#aim{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}#aim::before{content:"";position:absolute;left:-5px;bottom:118px;width:10px;height:min(24vh,150px);background:linear-gradient(90deg,#efe7da 50%,#a89f94 50%);clip-path:polygon(0 14%,60% 0,100% 12%,100% 100%,0 100%);opacity:.55}
+.flick{cursor:none}.aim{cursor:crosshair}
 #over{overflow-y:auto;justify-content:safe center;background:var(--ink)}
 #fs{font:400 84px/1 Rakkas,serif;margin:6px 0 2px}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,420px);margin-top:14px}#stats b{display:block;font-size:22px}#stats span{color:var(--dim);font-size:14px}
@@ -149,9 +160,17 @@ button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
 </style>
 <div class="scr" id="play" hidden>
 <div class="hud"><button class="line" id="stop">إيقاف</button><div id="score">0</div><div id="life" role="img" aria-label="الجروح"><i></i><i></i><i></i></div></div>
-<div id="say"></div><div id="det"></div><div id="plotT"></div><div id="slash"></div>
+<div id="say"></div><div id="det"></div><div id="plotT"></div><div id="aim" hidden></div><div id="slash"></div>
 </div>
-<div class="scr" id="setup" hidden><h2 id="sT"></h2><p id="sP"></p><div id="beats"></div><button class="line" id="sX">إلغاء</button></div>
+<div class="scr" id="setup" hidden><p id="sS"></p><h2 id="sT"></h2><p id="sP"></p>
+<svg id="demo" viewBox="0 0 300 190" aria-hidden="true">
+<g id="cL" style="transform-origin:112px 78px"><path d="M60 24h84v24H60z" fill="#b98556"/><path d="M60 40h84v8H60z" fill="#7d5233"/><path d="M144 24l8 5v16l-8 3z" fill="#d9ab7c"/></g>
+<g id="cR" style="transform-origin:188px 78px"><path d="M156 24h84v24h-84z" fill="#a87446"/><path d="M156 40h84v8h-84z" fill="#6b4429"/><path d="M156 24l-8 5v16l8 3z" fill="#d9ab7c"/></g>
+<g id="cS" stroke="#efe7da" stroke-width="4" stroke-linecap="round" opacity="0"><path d="M150 14V2M134 16l-7-9M166 16l7-9"/></g>
+<path id="dT" d="M88 128c30-7 66-7 104 0-38 5-74 5-104 0z" fill="#b8241d" opacity="0"/>
+<g id="dH"></g></svg>
+<div id="num" hidden></div><div id="beats"></div><p id="sN"></p>
+<div class="acts"><button class="go" id="sGo">جاهز، ابدأ</button><button class="line" id="sK">تخطَّ، سماعتي سلكية</button><button class="line" id="sX">إلغاء</button></div></div>
 <div class="scr" id="pause" style="z-index:12" hidden><h2>توقف القتال</h2><div class="acts"><button class="go" id="pGo">أكمل</button><button class="line" id="pEnd">الرئيسية</button></div></div>
 <div class="scr" id="over" hidden><p id="ot"></p><div id="fs"></div><p id="best"></p><div id="plotO" style="width:min(100%,320px)"></div><div id="stats"></div><p id="tip"></p><div class="acts"><button class="go" id="again">قاتل من جديد</button><button class="line" id="back">الرئيسية</button></div></div>
 <div class="lid" id="l1"></div><div class="lid" id="l2"></div>
@@ -271,7 +290,13 @@ const wound=(th,at=0)=>{const a=hit('hurt',th,at,1.05),b=start(THUMP,[bus],at,.4
 /* ───────── الساعة: ربط زمن اللمس بزمن السماع ───────── */
 const clk={a:[],reset(){this.a=[]},tick(){if(ctx&&ctx.state==='running'){this.a.push(performance.now()/1000-ctx.currentTime);if(this.a.length>150)this.a.shift()}},off(){if(!this.a.length)this.tick();return this.a.length?Math.min(...this.a):0}};
 const outLat=()=>ctx?(ctx.outputLatency||ctx.baseLatency||.02):.02;
-let mode=store.get('mode','swipe');
+const PC=matchMedia('(hover:hover) and (pointer:fine)').matches,MODES=PC?['flick','aim']:['swipe','motion'];
+const MD={
+  swipe:{n:'سحب الإصبع',how:'اسحب إصبعك بسرعة نحو جهة الضربة.',rule:'اسحب نحو الجهة التي تأتي منها الضربة.',act:'اسحب إصبعك',any:'، في أي اتجاه',no:'لم أرَ سحبة. اسحب إصبعك بسرعة على الشاشة، فاللمس وحده لا يكفي.'},
+  motion:{n:'تحريك الجوال',how:'ادفع الجوال بنقرة سريعة نحو جهة الضربة.',rule:'ادفع الجوال نحو الجهة التي تأتي منها الضربة.',act:'ادفع الجوال',any:'، في أي اتجاه',no:'لم أشعر بحركة. ادفع الجوال بنقرة أقوى وأقصر.'},
+  flick:{n:'تحريك الماوس',how:'حرّك الماوس حركة خاطفة نحو جهة الضربة، بلا نقر.',rule:'حرّك الماوس بسرعة نحو الجهة التي تأتي منها الضربة.',act:'حرّك الماوس حركة خاطفة',any:'، في أي اتجاه',no:'لم ألتقط حركة. اجعلها أسرع: قصيرة وخاطفة.'},
+  aim:{n:'توجيه ونقر',how:'وجّه نصلك بالماوس نحو جهة الضربة، وانقر لحظة وصولها.',rule:'وجّه الماوس نحو الجهة التي تأتي منها الضربة ثم انقر.',act:'انقر بالماوس',any:'، في أي مكان',no:'لم تصلني نقرة. انقر بزر الماوس مع كل طرقة.'}};
+let mode=store.get('mode',MODES[0]);if(!MODES.includes(mode))mode=MODES[0];
 function lat(){const c=store.get('lat.'+mode,null);if(!c)return outLat()+(mode==='motion'?.03:.01);const d=outLat()-c.o;return c.l+(Math.abs(d)>.05?d:0)}
 const heard=tPerf=>tPerf/1000-clk.off()-lat();     // لحظة الحدث كما سمعتها أذن اللاعب، بزمن الصوت
 
@@ -349,8 +374,8 @@ function waveUp(first){if(!first)G.wave++;G.L=level(G.wave);if(G.train)G.L={...G
   const t=ctx.currentTime;if(!first){for(const d of[.6,1.05])hit('rim',90,t+d,.55,.62);if(Math.random()<.6)hit('owl',Math.random()<.5?45:315,t+1.2,.1)}
   mid('drum',t+(first?.7:2.1),.85);if(first)mid('gong',t+.7,.3);G.next=t+(first?1.8:3.2);const m=G.train?'أنصت':'الموجة '+G.wave;hud(m,'');tell(m)}
 async function begin(train){
-  const b=boot();if(mode==='motion'&&!await motionOn()){noMotion();return}await b;if(!store.get('lat.'+mode,null)){const ok=await setup();if(!ok){show('home');return}}
-  document.body.classList.add('shut');await wait(480);G=newGame(train);$('plotT').innerHTML='';$('say').textContent='';$('det').textContent='';$('life').style.visibility=train?'hidden':'';show('play');document.body.classList.remove('shut');
+  const b=boot();if(mode==='motion'&&!await motionOn()){noMotion();return}const need=!store.get('lat.'+mode,null);if(!need)grab();await b;if(need){S.keep=true;const ok=await setup();S.keep=false;if(!ok){show('home');return}}
+  document.body.classList.add('shut');await wait(480);G=newGame(train);$('plotT').innerHTML='';$('say').textContent='';$('det').textContent='';$('life').style.visibility=train?'hidden':'';show('play');grab();document.body.classList.remove('shut');
   clk.reset();ambTo(.5);muf.frequency.value=20000;try{lock=await navigator.wakeLock?.request('screen')}catch{}
   G.run=true;waveUp(true)}
 let lock=null;
@@ -369,24 +394,58 @@ function drawPlot(el,log,W){const X=d=>160+clamp(d/W.t,-1.25,1.25)*112,Y=a=>85+c
   el.innerHTML=`<svg class="plot" viewBox="0 0 320 200" role="img" aria-label="لوح الدقة: توزيع صداتك حول لحظة الضربة وزاويتها"><rect x="${X(-W.t)}" y="${Y(-W.a)}" width="224" height="108" fill="#241e1c"/><rect x="${X(-W.tp)}" y="${Y(-W.ap)}" width="${X(W.tp)-X(-W.tp)}" height="${Y(W.ap)-Y(-W.ap)}" fill="#8c1612"/><path d="M160 24v122M41 85h238" stroke="#4a403b"/>${log.filter(x=>!x.miss).map(x=>`<circle cx="${X(x.dt).toFixed(1)}" cy="${Y(x.da).toFixed(1)}" r="4" fill="${x.r===2?'#efe7da':x.r?'#a89f94':'none'}" stroke="${x.r?'none':'#d9695c'}" stroke-width="2"/>`).join('')}<g fill="#a89f94" font-size="13" font-family="IBM Plex Sans Arabic,Tahoma" text-anchor="middle"><text x="62" y="166">مبكر</text><text x="258" y="166">متأخر</text><text x="160" y="166">لحظة الضربة</text><text x="160" y="190">نافذة ⁦±${Math.round(W.t*1000)}⁩ مللي و ⁦±${W.a}°⁩</text></g></svg>`}
 
 /* ───────── التحكم بالسحب ───────── */
-const SW={need:44,seg:34,gap:55};           // بكسل، بكسل، مللي ثانية
+// بكسل للمسافات ومللي ثانية للأزمنة. need: مسافة تأكيد السحبة، seg: الجزء الذي تُقاس منه الزاوية
+const SW={need:44,seg:34,win:180,gap:55,still:5};
+const FL={need:60,seg:45,vmin:.5,win:110,gap:55,still:10,rev:true,p:{a:[],lock:false},x:0,y:0,rel:false,ang:0};
+// أبطأ من هذه السرعة تُعد إعادة تموضع لليد لا صدة، وتُضبط على سرعة يدك أثناء ضبط التوقيت
+function flSens(pk){FL.vmin=clamp(pk*.22,.5,1.5)}
+{const k=store.get('fk',0);if(k)flSens(k)}
 const stamp=e=>{const n=performance.now(),t=e.timeStamp;return t>0&&t<=n+5&&n-t<400?t:n};
+const bear=(dx,dy)=>(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+// هل هذه الحركة صدة صحيحة لضربة قائمة الآن؟ نستعملها حتى لا نهمل حركة معاكسة مقصودة
+const wants=(a,tp)=>!!(G&&G.run&&G.act.some(s=>!s.st&&judge(heard(tp)-s.T,angDiff(a,s.th),G.L.W).ok));
 const ptrs=new Map();
-function feed(p,x,y,t){
+function feed(p,x,y,t,c=SW){
   const l=p.a[p.a.length-1];
   if(p.lock){ // بعد الصدة: ارفع إصبعك أو توقف لحظة لتجهز للتالية
-    if(l&&t-l[2]>SW.gap){p.lock=false;p.a=[]}else{p.a.push([x,y,t]);while(p.a.length>2&&t-p.a[0][2]>SW.gap)p.a.shift();const o=p.a[0];if(t-o[2]>=SW.gap*.8&&Math.hypot(x-o[0],y-o[1])<5){p.lock=false;p.a=[[x,y,t]]}return}}
-  p.a.push([x,y,t]);while(p.a.length>2&&t-p.a[0][2]>180)p.a.shift();
-  const o=p.a[0];if(Math.hypot(x-o[0],y-o[1])<SW.need)return;
-  let j=p.a.length-1;while(j>0&&Math.hypot(x-p.a[j][0],y-p.a[j][1])<SW.seg)j--;
-  const A=p.a[j],B=p.a[j+1]||[x,y,t],dA=Math.hypot(x-A[0],y-A[1]),dB=Math.hypot(x-B[0],y-B[1]),f=dA>dB?clamp((dA-SW.seg)/(dA-dB),0,1):0;
-  const sx=A[0]+(B[0]-A[0])*f,sy=A[1]+(B[1]-A[1])*f,st=A[2]+(B[2]-A[2])*f;
-  p.lock=true;p.a=[[x,y,t]];SW.at=[x,y];onSlash((Math.atan2(x-sx,-(y-sy))*180/Math.PI+360)%360,(st+t)/2)}
+    if(l&&t-l[2]>c.gap){p.lock=false;p.a=[]}
+    else{p.a.push([x,y,t]);while(p.a.length>2&&t-p.a[0][2]>c.gap)p.a.shift();
+      const o=p.a[0],w=t-o[2],d=Math.hypot(x-o[0],y-o[1]);if(w>=20)p.pk=Math.max(p.pk||0,d/w);
+      if(w>=c.gap*.8&&d<c.still){p.lock=false;p.a=[[x,y,t]];return}
+      if(!(c.rev&&t-p.tf>120&&d>12&&Math.abs(angDiff(bear(x-o[0],y-o[1]),p.dir))>100))return;
+      p.lock=false}}
+  else p.a.push([x,y,t]);
+  if(!p.a.length)p.a.push([x,y,t]);
+  while(p.a.length>2&&t-p.a[0][2]>c.win)p.a.shift();
+  const o=p.a[0];if(Math.hypot(x-o[0],y-o[1])<c.need||t-o[2]>c.win*1.5)return;
+  let j=p.a.length-1;while(j>0&&Math.hypot(x-p.a[j][0],y-p.a[j][1])<c.seg)j--;
+  const A=p.a[j],B=p.a[j+1]||[x,y,t],dA=Math.hypot(x-A[0],y-A[1]),dB=Math.hypot(x-B[0],y-B[1]),f=dA>dB?clamp((dA-c.seg)/(dA-dB),0,1):0;
+  const sx=A[0]+(B[0]-A[0])*f,sy=A[1]+(B[1]-A[1])*f,st=A[2]+(B[2]-A[2])*f,a=bear(x-sx,y-sy),tm=(st+t)/2;
+  if(c.vmin&&c.seg/Math.max(1,t-st)<c.vmin)return;
+  const back=c.rev&&t-(p.lf??-1e9)<700&&Math.abs(angDiff(a,p.ld))>125&&!wants(a,tm);      // رجوع اليد ليس صدة
+  p.lock=true;p.a=[[x,y,t]];p.dir=a;p.tf=t;if(back)return;
+  p.lf=t;p.ld=a;p.n=(p.n||0)+1;SW.at=c===SW?[x,y]:null;onSlash(a,tm)}
+const live=()=>!$('play').hidden||!$('setup').hidden;
+const moves=e=>{const c=e.getCoalescedEvents?.()||[];return c.length?c:[e]};
 for(const id of['play','setup']){const el=$(id);el.style.touchAction='none';
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('button')||mode!=='swipe')return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}ptrs.set(e.pointerId,{a:[[e.clientX,e.clientY,stamp(e)]],lock:false})});
-  el.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const c=e.getCoalescedEvents?.()||[];for(const q of c.length?c:[e])feed(p,q.clientX,q.clientY,stamp(q))});
-  for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>ptrs.delete(e.pointerId));
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;
+    if(e.pointerType==='mouse'&&mode==='aim'){e.preventDefault();aimAt(e);SW.at=null;onSlash(FL.ang,stamp(e));return}
+    if(e.pointerType==='mouse'&&mode==='flick'){if(id==='play')grab();return}
+    if(mode==='motion')return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}ptrs.set(e.pointerId,{a:[[e.clientX,e.clientY,stamp(e)]],lock:false})});
+  el.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(p)for(const q of moves(e))feed(p,q.clientX,q.clientY,stamp(q))});
+  for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>{const p=ptrs.get(e.pointerId);if(p&&!p.n)S.tap?.();ptrs.delete(e.pointerId)});
   el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});el.addEventListener('touchstart',e=>{if(!e.target.closest('button'))e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault())}
+/* الماوس: «تحريك» يقرأ الحركة الخاطفة والمؤشر محجوز فلا يصطدم بحافة الشاشة، و«توجيه» يقرأ زاوية المؤشر من المركز */
+function aimAt(e){const dx=e.clientX-innerWidth/2,dy=e.clientY-innerHeight/2;if(Math.hypot(dx,dy)>14)FL.ang=bear(dx,dy);$('aim').style.transform=`rotate(${FL.ang}deg)`}
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!live())return;
+  if(mode==='aim')return aimAt(e);if(mode!=='flick')return;
+  if(document.pointerLockElement){const c=moves(e),sum=c.reduce((s,q)=>s+Math.abs(q.movementX)+Math.abs(q.movementY),0);for(const q of sum?c:[e]){FL.x+=q.movementX;FL.y+=q.movementY;feed(FL.p,FL.x,FL.y,stamp(q),FL)}}
+  else for(const q of moves(e))feed(FL.p,q.clientX,q.clientY,stamp(q),FL)});
+async function grab(){if(mode!=='flick'||document.pointerLockElement)return;const el=document.documentElement;
+  try{await el.requestPointerLock({unadjustedMovement:true})}catch{try{await el.requestPointerLock()}catch{}}}
+function release(){if(document.pointerLockElement){FL.rel=true;document.exitPointerLock()}}
+document.addEventListener('pointerlockchange',()=>{const on=!!document.pointerLockElement;FL.p={a:[],lock:false};if(on){if(!live())release();return}
+  if(!FL.rel){if(!$('setup').hidden)S.cancel?.();else pause()}FL.rel=false});
 function slashFx(a){const s=$('slash');if($('play').hidden)return;const p=mode==='swipe'&&SW.at||[innerWidth/2,innerHeight/2],w=s.offsetWidth;s.style.left=p[0]-w/2+'px';s.style.top=p[1]+'px';const r=`rotate(${a-90}deg)`;s.getAnimations?.().forEach(x=>x.cancel());s.animate?.([{transform:r+' scaleX(.3)',opacity:.75},{transform:r+' scaleX(1)',opacity:0}],{duration:260,easing:'ease-out'})}
 const KEYS={ArrowUp:0,ArrowRight:90,ArrowDown:180,ArrowLeft:270,KeyW:0,KeyE:45,KeyD:90,KeyC:135,KeyS:180,KeyX:180,KeyZ:225,KeyA:270,KeyQ:315};
 addEventListener('keydown',e=>{if($('play').hidden&&$('setup').hidden)return;if(e.code==='Escape'){$('play').hidden?S.cancel?.():pause();return}if(e.repeat||!(e.code in KEYS))return;e.preventDefault();SW.at=null;onSlash(KEYS[e.code],stamp(e))});
@@ -400,7 +459,7 @@ function motionSample(x,y,t){ // متر/ث²، مللي ثانية
   if(mot.st===1){ // نجمع الاندفاعة الأولى فقط، قبل أن تبدأ فرملة اليد
     const past=m<mot.pk*.6||t-mot.t0>110;if(!past){mot.vx+=x*dt;mot.vy+=y*dt;if(m>mot.pk){mot.pk=m;mot.tp=t}return}
     const so=(screen.orientation?.angle??window.orientation??0),a=((Math.atan2(mot.vx,mot.vy)*180/Math.PI-so)%360+360)%360;
-    const back=t-mot.tf<520&&Math.abs(angDiff(a,mot.la))>125;   // رجوع اليد إلى مكانها ليس صدة
+    const back=t-mot.tf<700&&Math.abs(angDiff(a,mot.la))>125&&!wants(a,mot.tp);   // رجوع اليد إلى مكانها ليس صدة
     mot.st=2;mot.tq=t;if(back)return;mot.tf=t;mot.la=a;onSlash(a,mot.tp);return}
   if(m>Math.min(5,mot.th*.6))mot.tq=t;if(t-mot.tq>70&&t-mot.tf>210)mot.st=0}
 function onMotion(e){
@@ -417,38 +476,71 @@ async function motionOn(){
   if(!mot.seen){removeEventListener('devicemotion',onMotion);return false}return mot.on=true}
 
 /* ───────── الضبط: يقيس تأخير السماعة + يدك بنفس حركة الصد ───────── */
-const S={cb:null,cancel:null};const wait=ms=>new Promise(r=>setTimeout(r,ms));
-function beatsUI(n){$('beats').innerHTML='<i></i>'.repeat(n)}
+const S={cb:null,cancel:null,tap:null};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const HAND={
+  swipe:'<path d="M132 190v-22c-12-8-22-20-24-30-2-8 8-12 14-5l10 11v-46c0-12 17-12 17 0v28c4-5 14-4 16 3 5-4 13-2 14 5 6-3 13 1 13 9v26c0 9-4 14-7 21z" fill="#c98d6b"/><path d="M165 128c5-4 13-2 14 5 6-3 13 1 13 9v26c0 9-4 14-7 22h-22c8-18 8-42 2-62z" fill="#8f5641"/><path d="M149 124v18M165 130v14M179 135v11" stroke="#6d3a2b" stroke-width="3" stroke-linecap="round"/>',
+  motion:'<path d="M122 88h50c6 0 10 4 10 10v82c0 6-4 10-10 10h-50c-6 0-10-4-10-10V98c0-6 4-10 10-10z" fill="#a89f94"/><path d="M119 98h56v78h-56z" fill="#1a1615"/><path d="M119 176v-78h56z" fill="#2f2724"/><path d="M182 126c10-4 16 2 14 10l-8 34c-2 10-6 16-12 20h-14c12-14 18-38 20-64z" fill="#c98d6b"/><path d="M112 120c-8-2-10 8-4 11l10 4M112 140c-8-2-10 8-4 11l10 4" fill="none" stroke="#8f5641" stroke-width="9" stroke-linecap="round"/>',
+  flick:'<path d="M147 88c26 0 38 18 38 48s-10 54-38 54-38-24-38-54 12-48 38-48z" fill="#d8cdbd"/><path d="M147 88c26 0 38 18 38 48s-10 54-38 54c16-20 20-70 0-102z" fill="#a89f94"/><path d="M110 128c24 7 50 7 74 0M147 89v41" fill="none" stroke="#5b524c" stroke-width="3"/><path d="M147 100v16" stroke="#8c1612" stroke-width="8" stroke-linecap="round"/>'};
+HAND.aim=HAND.flick+'<path id="dB" d="M145 91c-21 1-32 14-34 36 10 3 22 5 34 5z" fill="#b8241d" opacity="0"/>';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function beatFx(){ // الطرقة وحركة اليد في اللحظة نفسها
+  const o={duration:520,easing:'ease-out'},cl=(id,a)=>$(id).animate([{transform:'rotate(0)'},{transform:`rotate(${a}deg)`,offset:.6},{transform:`rotate(${a}deg)`}],o);
+  if(!calm){cl('cL',-16);cl('cR',16)}$('cS').animate([{opacity:1},{opacity:0}],{duration:300});
+  if(mode==='aim')$('dB').animate([{opacity:1},{opacity:1,offset:.4},{opacity:0}],{duration:360});
+  else{if(!calm)$('dH').animate([{transform:'translateX(-34px)'},{transform:'translateX(48px)',offset:.32,easing:'ease-in-out'},{transform:'translateX(48px)',offset:.5},{transform:'translateX(-34px)'}],{duration:720,easing:'cubic-bezier(.2,.8,.3,1)'});
+    $('dT').animate([{opacity:0},{opacity:.95,offset:.3},{opacity:0}],{duration:460})}}
+function stage(o){ // يعيد رسم شاشة الضبط لمرحلة واحدة
+  $('sS').textContent=o.s||'';$('sT').textContent=o.t;$('sP').textContent=o.p;$('sN').textContent=o.n||'';$('demo').style.display=o.demo?'':'none';$('num').hidden=o.num==null;$('num').textContent=o.num??'';
+  $('beats').innerHTML='<i></i>'.repeat(o.marks||0);$('beats').style.display=o.marks?'':'none';$('sGo').hidden=$('sK').hidden=!o.go;tell(o.t+'. '+o.p)}
+const marks=n=>[...$('beats').children].forEach((e,i)=>e.className=i<n?'y':'');
 async function setup(){
-  await boot();let dead=false;ambTo(.0,.2);show('setup');S.cancel=()=>{dead=true;S.cb=null};$('sX').onclick=S.cancel;
-  if(mode==='motion'){
-    $('sT').textContent='ادفع الجوال يمينًا';$('sP').textContent='أمسكه بثبات كمقبض السيف، وحين تسمع الطرقة عن يمينك ادفعه نحوها بنقرة سريعة، ثلاث مرات.';
-    let got=[];beatsUI(3);mot.sgn=1;mot.th=7;S.cb=a=>{const s=Math.abs(angDiff(a,90))<45?1:Math.abs(angDiff(a,270))<45?-1:0;if(!s){$('sP').textContent='الدفعة مائلة. حرّكه إلى اليمين مباشرة.';got=[]}else{if(got.length&&got[0].s!==s)got=[];got.push({s,p:mot.pk})}[...$('beats').children].forEach((e,i)=>e.className=i<got.length?'y':'')};
-    let nx=0;while(got.length<3&&!dead){if(ctx.currentTime>nx){hit('rim',90,0,.7);nx=ctx.currentTime+1.7}await wait(60)}
-    S.cb=null;if(dead)return S.cancel=null,false;mot.sgn=got[0].s;const pk=got.map(g=>g.p).sort((a,b)=>a-b)[1];mot.th=clamp(pk*.38,5,14);store.set('sgn',mot.sgn);store.set('mth',mot.th);await wait(500)}
+  await boot();demo.forEach(k=>k.kill());demo=[];const m=MD[mode],two=mode==='motion';let dead=false,go=null;ambTo(0,.2);$('dH').innerHTML=HAND[mode];$('dH').style.transform=mode==='aim'?'':'translateX(-34px)';
+  const fin=v=>{S.cb=S.cancel=S.tap=null;release();return v};
+  S.cancel=()=>{dead=true;S.cb=null;go?.(0)};$('sX').onclick=()=>S.cancel?.();
+  const intro=async n=>{stage({t:'اضبط توقيتك',p:`ستسمع طرقات خشب منتظمة كدقات الساعة. ${m.act} مع كل طرقة${m.any}.`,n:n||'السماعة تؤخر الصوت قليلًا، والبلوتوث أكثر. بهذا تعرف اللعبة مقدار التأخير وتحسب صدتك في لحظتها. مرة واحدة فقط، نحو 12 ثانية.',demo:1,go:1});show('setup');
+    const iv=setInterval(beatFx,1250);beatFx();const v=await new Promise(r=>{go=r;$('sGo').onclick=()=>{grab();r(1)};$('sK').onclick=()=>r(2)});clearInterval(iv);go=null;return v};
+  let v=await intro();if(dead)return fin(false);
+  if(v===2){store.set('lat.'+mode,{l:outLat()+(two?.03:.01),o:outLat()});return fin(true)}
+  if(two){
+    stage({s:'الخطوة الأولى من خطوتين',t:'ادفع الجوال يمينًا',p:'أمسكه أمامك بثبات. كلما سمعت الطرقة عن يمينك، ادفعه نحوها بنقرة سريعة. ثلاث مرات تكفي.',demo:1,marks:3});
+    let got=[];mot.sgn=1;mot.th=7;S.cb=a=>{const s=Math.abs(angDiff(a,90))<45?1:Math.abs(angDiff(a,270))<45?-1:0;if(!s){$('sP').textContent='الدفعة مائلة. حرّكه إلى اليمين مباشرة.';got=[]}else{if(got.length&&got[0].s!==s)got=[];got.push({s,p:mot.pk});$('sP').textContent='أحسنت، مرة أخرى.'}marks(got.length)};
+    let nx=0,c=0;while(got.length<3&&!dead){if(ctx.currentTime>nx){hit('rim',90,0,.7);setTimeout(beatFx,outLat()*1000);nx=ctx.currentTime+1.9;if(++c===5&&!got.length)$('sP').textContent=m.no}await wait(60)}
+    S.cb=null;if(dead)return fin(false);mot.sgn=got[0].s;const pk=got.map(g=>g.p).sort((a,b)=>a-b)[1];mot.th=clamp(pk*.38,5,14);store.set('sgn',mot.sgn);store.set('mth',mot.th);await wait(600)}
   for(;;){
-    $('sT').textContent='اضبط إيقاعك';$('sP').textContent=(mode==='motion'?'ادفع الجوال في أي اتجاه':'اسحب بإصبعك في أي اتجاه')+' مع كل طرقة خشب. أنصت لأربع طرقات، ثم اضرب مع ثمانٍ. هذا يلغي تأخير السماعة.';
-    beatsUI(8);const I=.85,t0=ctx.currentTime+1.2,e=[],src=[];for(let i=0;i<12;i++)src.push(hit('rim',0,t0+i*I,.7,i<4?.66:1));
-    S.cb=(a,tp)=>{const x=tp/1000-clk.off()-t0,k=Math.round((x-.12)/I),d=x-k*I;if(k>=3&&k<12){e.push(d);[...$('beats').children].forEach((b,i)=>b.className=i<e.length?'y':'')}};
-    while(ctx.currentTime<t0+11*I+.75&&!dead)await wait(60);S.cb=null;if(dead){src.forEach(s=>s.kill());S.cancel=null;return false}
-    const r=calc(e);if(r!=null){store.set('lat.'+mode,{l:r,o:outLat()});info();$('sT').textContent='أذنك جاهزة';$('sP').textContent=`التأخير المقاس ${Math.round(r*1000)} مللي ثانية، وسيُخصم من كل صدة.`;$('beats').innerHTML='';clash(0,true,1);await wait(1700);S.cancel=null;return true}
-    $('sT').textContent='مرة أخرى';$('sP').textContent=e.length<6?'لم ألتقط ضربات كافية. اضرب مرة واحدة مع كل طرقة.':'كان الإيقاع متفاوتًا. استبق الطرقة بأذنك، لا تنتظرها.';await wait(2600);if(dead){S.cancel=null;return false}}}
-function calc(e){if(e.length<6)return null;const s=[...e].sort((a,b)=>a-b),m=s[s.length>>1],k=s.filter(x=>Math.abs(x-m)<.09);const mad=[...e].map(x=>Math.abs(x-m)).sort((a,b)=>a-b)[e.length>>1];return k.length<5||mad>.055?null:k.reduce((a,b)=>a+b,0)/k.length}
+    const I=.85,L=4,N=8,st=two?'الخطوة الثانية من خطوتين':'';stage({s:st,t:'استمع فقط',p:'احفظ الإيقاع، ولا تتحرك بعد.',demo:1,num:''});
+    const t0=ctx.currentTime+1,src=[],e=new Map(),pks=[];let nb=0,shown=-1,turn=false,lastK=L-1,msg='';
+    const good=()=>{const a=[...e.values()].slice(-11),s=[...a].sort((x,y)=>x-y),md=s[s.length>>1];return a.filter(d=>Math.abs(d-md)<.065)};
+    const say=x=>{if(x!==msg){msg=x;$('sP').textContent=x}};
+    S.cb=(a,tp)=>{const x=tp/1000-clk.off()-t0,k=Math.round((x-.12)/I);if(k<L||e.has(k))return;if(!turn)return;e.set(k,x-k*I);lastK=k;const g=good().length;marks(Math.min(N,g));if(mode==='flick'&&FL.p.pk){pks.push(FL.p.pk);FL.p.pk=0}
+      if(e.size>3)say(g>=e.size*.7||g>=5?'ممتاز، استمر.':'توقّع الطرقة كما تتوقع دقة الساعة، ولا تنتظر سماعها.')};
+    S.tap=()=>{if(turn)say(m.no)};
+    while(!dead&&good().length<N&&nb<46){const now=ctx.currentTime;
+      while(nb<46&&t0+nb*I<now+.3){src.push(hit('rim',0,t0+nb*I,.7,nb<L?.66:1));nb++}
+      const k=Math.floor((now-outLat()-t0)/I);
+      if(k!==shown&&k>=0){shown=k;if(k<L){$('num').textContent=k+1;beatFx()}}
+      if(!turn&&now-outLat()>t0+(L-1)*I+.3){turn=true;stage({s:st,t:'دورك الآن',p:`${m.act} مع كل طرقة حتى تمتلئ العلامات.`,marks:N});msg=''}
+      if(turn&&k-lastK>=4){say(m.no);lastK=k-1}
+      await wait(20)}
+    S.cb=S.tap=null;src.slice(-3).forEach(x=>x.kill());if(dead)return fin(false);
+    const g=good();if(g.length>=N){const l=clamp(g.reduce((a,b)=>a+b,0)/g.length,-.1,.5);store.set('lat.'+mode,{l,o:outLat()});if(pks.length>3){const p=pks.sort((a,b)=>a-b)[pks.length>>1];store.set('fk',p);flSens(p)}
+      stage({t:'توقيتك جاهز',p:`قست تأخيرًا قدره ${Math.round(Math.max(0,l)*1000)} مللي ثانية، وسيُحسب في كل صدة.`});clash(0,true,1);await wait(1900);const keep=S.keep;S.cb=S.cancel=S.tap=null;if(!keep)release();return true}
+    release();v=await intro('لم يكتمل الضبط. انتظر العد حتى أربعة، ثم تحرّك مرة واحدة مع كل طرقة.');if(dead)return fin(false);if(v===2){store.set('lat.'+mode,{l:outLat()+.01,o:outLat()});return fin(true)}}}
 
 /* ───────── الواجهة ───────── */
-function show(id){for(const s of['play','setup','over','pause'])$(s).hidden=s!==id;$('home').inert=id!=='home';document.body.style.overflow=id==='home'?'':'hidden';if(id==='home')info()}
-function info(){const c=store.get('lat.'+mode,null),b=store.get('best.'+mode,0);$('info').textContent=[c?`تأخير سماعتك ${Math.round(c.l*1000)} مللي`:'السماعة السلكية أدق من البلوتوث',b?`أعلى نقاطك ${nf(b)}`:''].filter(Boolean).join(' · ');$('mSwipe').setAttribute('aria-pressed',mode==='swipe');$('mMotion').setAttribute('aria-pressed',mode==='motion')}
+function show(id){if(id!=='play'&&id!=='setup')release();for(const c of['play','setup'])$(c).className='scr '+(c==='play'?mode:'');$('aim').hidden=mode!=='aim';for(const s of['play','setup','over','pause'])$(s).hidden=s!==id;$('home').inert=id!=='home';document.body.style.overflow=id==='home'?'':'hidden';if(id==='home')info()}
+function info(){const c=store.get('lat.'+mode,null),b=store.get('best.'+mode,0);$('info').textContent=[c?`التأخير المضبوط ${Math.round(Math.max(0,c.l)*1000)} مللي`:'السماعة السلكية أدق من البلوتوث',b?`أعلى نقاطك ${nf(b)}`:''].filter(Boolean).join(' · ');MODES.forEach((m,i)=>{$('m'+i).textContent=MD[m].n;$('m'+i).setAttribute('aria-pressed',m===mode)});$('how').textContent=MD[mode].how;$('rDir').textContent=MD[mode].rule}
 function warn(t){$('warn').textContent=t;$('warn').hidden=!t}
 function noMotion(){setMode('swipe');warn('حساس الحركة غير متاح هنا. افتح الصفحة في متصفح جوالك (سفاري أو كروم) واسمح بالحركة. رجعتك الآن إلى سحب الإصبع.')}
 function setMode(m){mode=m;store.set('mode',m);warn('');info()}
-$('mSwipe').onclick=()=>setMode('swipe');$('mMotion').onclick=async()=>{setMode('motion');if(!await motionOn())noMotion()};
+MODES.forEach((m,i)=>$('m'+i).onclick=async()=>{setMode(m);if(m==='motion'&&!await motionOn())noMotion()});
+if(PC){$('rKeys').hidden=false;$('stop').textContent='إيقاف (Esc)';$('sX').textContent='إلغاء (Esc)'}
 let busy=false;const guard=f=>async()=>{if(busy)return;busy=true;try{await f()}finally{busy=false}};
 $('start').onclick=guard(()=>begin(false));$('train').onclick=guard(()=>begin(true));$('again').onclick=guard(()=>begin(false));
-$('calib').onclick=guard(async()=>{const b=boot();if(mode==='motion'&&!await motionOn())return noMotion();await b;await setup();show('home')});$('back').onclick=()=>{ambTo(0);show('home')};
+$('calib').onclick=guard(async()=>{const b=boot();if(mode==='motion'&&!await motionOn())return noMotion();await b;S.keep=false;await setup();show('home')});$('back').onclick=()=>{ambTo(0);show('home')};
 function pause(){if(!G||!G.run)return;halt();ambTo(.1);show('pause')}
 $('stop').onclick=()=>{if(G?.train){halt();ambTo(0);show('home')}else pause()};
 $('pEnd').onclick=()=>{halt();ambTo(0);show('home')};
-$('pGo').onclick=guard(async()=>{await boot();show('play');ambTo(.5);hud('أنصت','');G.left=Math.max(1,G.left);G.next=ctx.currentTime+1.4;G.run=true;try{lock=await navigator.wakeLock?.request('screen')}catch{}});
+$('pGo').onclick=guard(async()=>{grab();await boot();show('play');ambTo(.5);hud('أنصت','');G.left=Math.max(1,G.left);G.next=ctx.currentTime+1.4;G.run=true;try{lock=await navigator.wakeLock?.request('screen')}catch{}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();S.cancel?.();ctx?.suspend()}else ctx?.resume().then(()=>clk.reset())});
 $('ring').insertAdjacentHTML('beforeend',DIRS.map(d=>{const r=d%90?38.5:40,a=d*Math.PI/180;return`<button data-d="${d}" style="left:${50+r*Math.sin(a)}%;top:${50-r*Math.cos(a)}%">${NAME[d]}</button>`}).join(''));
 let demo=[];
@@ -464,7 +556,7 @@ $('ear').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const
  for(const m of[1,-1])for(let i=0;i<6;i++){const x=200+m*(92+i*18),h=(x-200)*m*.98;o+=`<path d="M${x} ${200-h}V${200+h}" stroke="#4f2b20" stroke-width="2.5"/>`}
  for(let i=0;i<6;i++){const y=284+i*18,h=(y-200)*.72;let p=`M${200-h} ${y}`;for(let k=0;k<4;k++)p+=`q${h/8} -9 ${h/4} 0t${h/4} 0`;o+=`<path d="${p}" fill="none" stroke="#6d929c" stroke-width="3" stroke-linecap="round"/>`}
  $('tex').innerHTML=o}
-timer=setInterval(tick,12);show('home');
+timer=setInterval(tick,12);show('home');if(PC)addEventListener('keydown',e=>{if(e.code==='Enter'&&!$('home').inert&&!e.target.closest('button,a')){e.preventDefault();$('start').click()}});
 </script>
 </body>
 </html>
