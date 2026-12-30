@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>صدى النصل</title>
+<meta name="claude:search" content="لعبة صوتية بالعربية تُلعب بالسماعات: محارب ساموراي أعمى يسمع السيف يشق الهواء من ثمانية اتجاهات ويصد الضربة بسحب الإصبع أو بتحريك الجوال. شاشة سوداء أثناء القتال، نقاط وسلسلة صد وموجات تزداد صعوبة. Blind samurai audio game, binaural parry rhythm game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Rakkas&display=swap">
+<style>
+/* أحمر الراية يملأ الشاشة قبل القتال، ثم يُغمض الجفنان على سواد تام */
+:root{--red:#b8241d;--deep:#8c1612;--ink:#0c0a0a;--ink2:#1a1615;--bone:#efe7da;--dim:#a89f94}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--bone);color-scheme:dark;font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:Rakkas,"IBM Plex Sans Arabic",serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:34px}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;padding:0 18px;border-radius:4px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--bone);outline-offset:3px}
+.go{background:var(--red);font-weight:700;font-size:20px;min-height:58px}
+.go:active{background:var(--deep)}
+.line{box-shadow:inset 0 0 0 1.5px #5b524c}
+[hidden]{display:none!important}
+.in{width:min(100%,560px);margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="home">
+<style>
+.hero{position:relative;background:var(--red);height:clamp(400px,64svh,660px);overflow:hidden}
+.hero h1{position:relative;z-index:1;text-align:center;font-size:clamp(50px,15vw,84px);padding-top:max(22px,env(safe-area-inset-top))}
+.hero svg{position:absolute;bottom:-1px;left:50%;height:80%;transform:translateX(-50%);overflow:visible}
+.share{position:absolute;z-index:2;top:10px;left:10px}
+.deck{background:var(--ink);padding-block:6px 40px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--ink2);border-radius:6px;padding:4px;margin-bottom:12px}
+.seg button[aria-pressed=true]{background:var(--bone);color:var(--ink);font-weight:700}
+.deck .go{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.note{color:var(--dim);font-size:15px;text-align:center;margin-top:14px}
+#warn{background:var(--deep);padding:12px 14px;border-radius:4px;margin-bottom:12px;font-size:16px}
+</style>
+<section class="hero">
+<claude-share class="share"></claude-share>
+<h1>صدى النصل</h1>
+<svg viewBox="0 0 600 520" role="img" aria-label="ساموراي معصوب العينين تحت قبعة قش عريضة وسيفه مرفوع أمامه">
+<circle cx="300" cy="215" r="205" fill="#cf3a2c"/>
+<!-- شريط العصابة -->
+<path d="M368 262c46-10 76 14 112 2 30-10 44-32 84-30-22 14-30 34-58 48-40 20-86 2-138 6z" fill="#d8cdbd"/>
+<path d="M366 274c40 6 58 34 92 36 26 2 40-10 66-2-22 6-34 26-66 26-44 0-62-34-94-42z" fill="#b9ad9c"/>
+<!-- الوجه -->
+<path d="M232 214h136v66c0 22-6 44-20 62-13 17-31 27-48 27s-35-10-48-27c-14-18-20-40-20-62z" fill="#c98d6b"/>
+<path d="M300 214h68v66c0 22-6 44-20 62-13 17-31 27-48 27 18-24 14-44 12-60-4-24-12-60-12-95z" fill="#8f5641"/>
+<path d="M296 284c-2 10-9 18-7 23 2 4 12 5 19 1" fill="none" stroke="#6d3a2b" stroke-width="4" stroke-linecap="round"/>
+<path d="M276 331c10-5 18-3 24-1 7-3 16-3 25 2-9 3-16 2-25 2-9 1-16 0-24-3z" fill="#5d2c22"/>
+<path d="M286 350c8 4 20 4 28 0-1 8-6 17-14 19-8-2-13-10-14-19z" fill="#231816"/>
+<!-- العصابة -->
+<path d="M230 240c44 10 96 10 140 0v36c-44 12-96 12-140 0z" fill="#efe7da"/>
+<path d="M306 247c24 0 46-3 64-7v36c-20 5-42 8-64 9 6-14 6-26 0-38z" fill="#cbbfae"/>
+<path d="M240 256c30 6 52 5 74 2M252 268c22 4 40 4 60 1" fill="none" stroke="#b9ad9c" stroke-width="2.5" stroke-linecap="round"/>
+<!-- الرقبة والرداء -->
+<path d="M262 344c10 14 24 25 38 25s28-11 38-25l8 60h-92z" fill="#6f3f30"/>
+<path d="M-2400 540V520C-500 520 60 500 130 430c28-28 84-44 122-58l48 78 48-78c38 14 94 30 122 58 70 70 630 90 2530 90v20z" fill="#0c0a0a"/>
+<path d="M246 366h108l-54 92z" fill="#6f3f30"/><path d="M252 372l48 78 48-78 20 8-58 140h-20L232 380z" fill="#2a2321"/>
+<path d="M348 372l20 8-62 140h-12z" fill="#8c1612"/>
+<path d="M150 440c20-22 52-34 82-46M166 470c22-26 50-40 80-52M450 440c-20-22-50-34-80-45" fill="none" stroke="#2a2321" stroke-width="5" stroke-linecap="round"/>
+<!-- القبعة -->
+<path d="M300 62c18 0 34 12 58 38 46 48 104 90 182 118-70 24-160 34-240 34S130 242 60 218c78-28 136-70 182-118 24-26 40-38 58-38z" fill="#0c0a0a"/>
+<path d="M300 62c-18 0-34 12-58 38-46 48-104 90-182 118 30 10 64 18 100 24 60-46 118-110 140-180z" fill="#2a2321"/>
+<path d="M288 76c-20 58-66 118-122 160M272 84c-30 52-84 104-150 144M255 98C218 140 160 182 92 217" fill="none" stroke="#0c0a0a" stroke-width="3.5"/>
+<path d="M314 78c22 60 66 118 122 158M330 90c34 52 86 100 150 138" fill="none" stroke="#2a2321" stroke-width="3.5"/>
+<path d="M60 218c70 24 160 34 240 34s170-10 240-34c-60 34-150 48-240 48S120 252 60 218z" fill="#3d322d"/>
+<!-- السيف -->
+<g transform="rotate(24 190 440)"><path d="M182 392V74c0-20 6-36 18-50 3 18 4 34 4 52v316z" fill="#efe7da"/><path d="M194 392V60c0-12 2-24 6-36 3 18 4 34 4 52v316z" fill="#a89f94"/><path d="M158 392c10-8 60-8 70 0 4 5 4 9 0 14-10 7-60 7-70 0-4-5-4-9 0-14z" fill="#8c1612"/><path d="M180 408h26l3 130h-32z" fill="#1a1615"/><path d="M180 420l27 16-27 16 28 16-29 16 29 16" fill="none" stroke="#cbbfae" stroke-width="4"/></g>
+<path d="M132 470c-6-16 4-30 20-34 18-5 40-2 46 12 4 9 2 14-2 18 6 6 4 15-4 18 4 8 0 15-10 17-22 5-46-6-50-31z" fill="#8f5641"/>
+<path d="M150 462c16-6 32-4 46 4M148 482c16-6 30-4 44 2" fill="none" stroke="#5d2c22" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
+</section>
+<section class="deck"><div class="in">
+<div id="warn" role="alert" hidden></div>
+<div class="seg" role="group" aria-label="طريقة الصد"><button id="mSwipe" aria-pressed="true">سحب الإصبع</button><button id="mMotion" aria-pressed="false">تحريك الجوال</button></div>
+<button class="go" id="start">ابدأ القتال</button>
+<div class="two"><button class="line" id="train">تدريب</button><button class="line" id="calib">ضبط السماعة</button></div>
+<p class="note">البس السماعة، يمينها على أذنك اليمنى<br><span id="info"></span></p>
+</div></section>
+
+<style>
+.place{background:var(--deep);padding-block:40px 48px}
+.place p{max-width:46ch;margin-top:10px}
+#ring{position:relative;width:min(100%,400px);aspect-ratio:1;margin:26px auto 0}
+#ring svg{position:absolute;inset:0;width:100%;height:100%}
+#ring button{position:absolute;transform:translate(-50%,-50%);width:84px;min-height:48px;padding:4px;background:var(--ink);font-size:15px;line-height:1.25;font-weight:500}
+#ring button.on{background:var(--bone);color:var(--ink)}
+.rules{padding-block:40px 60px}
+.rules ul{margin:14px 0 0;padding:0;list-style:none}
+.rules li{padding:12px 0;border-top:1px solid #352e2b}
+.rules b{color:#fff}
+.cred{color:var(--dim);font-size:13px;margin-top:22px}
+</style>
+<section class="place"><div class="in">
+<h2>احفظ المكان بأذنك</h2>
+<p>أمامك حصى، وعلى جانبيك ألواح خشب، وخلفك ماء. خطوة العدو تكشف جهته قبل أن يضرب. المس أي جهة واسمعها.</p>
+<div id="ring">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+<path d="M200 200L61.400 61.400A196 196 0 0 1 338.600 61.400z" fill="#a89f94"/>
+<path d="M200 200L338.600 61.400A196 196 0 0 1 338.600 338.600z" fill="#6f3f30"/><path d="M200 200L61.400 61.400A196 196 0 0 0 61.400 338.600z" fill="#6f3f30"/>
+<path d="M200 200L338.600 338.600A196 196 0 0 1 61.400 338.600z" fill="#33505a"/>
+<clipPath id="cp"><circle cx="200" cy="200" r="196"/></clipPath><g id="tex" clip-path="url(#cp)"></g>
+<path d="M200 128c40 12 66 40 72 72-6 32-32 60-72 72-40-12-66-40-72-72 6-32 32-60 72-72z" fill="#0c0a0a"/>
+<path d="M200 128c-40 12-66 40-72 72 6 32 32 60 72 72-12-44-12-100 0-144z" fill="#2a2321"/>
+<path d="M200 128v144M128 200h144M149 160l102 80M251 160l-102 80" stroke="#3d322d" stroke-width="3"/>
+<path d="M192 122l8-86 8 86z" fill="#efe7da"/>
+</svg></div>
+</div></section>
+<section class="rules"><div class="in">
+<h2>قانون الصد</h2>
+<ul>
+<li><b>الاتجاه:</b> اسحب نحو الجهة التي تأتي منها الضربة. أعلى الشاشة أمامك وأسفلها خلفك.</li>
+<li><b>التوقيت:</b> خطوة، ثم اندفاع مع صفير النصل، ثم الضربة. المسافات بين الثلاثة متساوية، فصُدّ على الثالثة.</li>
+<li><b>محاولة واحدة:</b> لكل ضربة صدة واحدة. إن بكّرت أو انحرفت أصابتك.</li>
+<li><b>الدقة نقاط:</b> كلما اقتربت من لحظة الارتطام ومن زاويتها زادت نقاطك. ثماني صدات مثالية متتالية تعيد لك جرحًا.</li>
+</ul>
+<p class="cred">الاتجاهات الصوتية مبنية على قياسات MIT KEMAR (غاردنر ومارتن، 1994).</p>
+</div></section>
+</main>
+
+<style>
+.scr{position:fixed;inset:0;background:#000;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));user-select:none;-webkit-user-select:none}
+#play{touch-action:none;overscroll-behavior:none;overflow:hidden}
+.hud{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline:16px;display:flex;justify-content:space-between;align-items:center;color:var(--dim)}
+#score{font-size:26px;font-weight:700;color:#cfc6b9;font-variant-numeric:tabular-nums}
+#life{display:flex;gap:7px}#life i{width:9px;height:30px;background:var(--red);transform:skewX(-14deg);transition:background .3s}#life i.off{background:#2a2321}
+#say{font:400 40px/1.1 Rakkas,serif;color:#cfc6b9;min-height:46px}#det{color:var(--dim);min-height:28px;margin-top:6px}
+#slash{position:absolute;left:0;top:0;width:min(80vmin,440px);height:5px;background:linear-gradient(90deg,transparent,#efe7da);clip-path:polygon(0 50%,92% 0,100% 50%,92% 100%);opacity:0;pointer-events:none}
+#plotT{width:min(86vw,320px);margin-top:18px}
+.lid{position:fixed;inset-inline:0;height:51%;background:#000;z-index:20;transform:scaleY(0);transition:transform .45s cubic-bezier(.7,0,.3,1);pointer-events:none}
+#l1{top:0;transform-origin:top}#l2{bottom:0;transform-origin:bottom}.shut .lid{transform:none}
+#setup h2{font-size:36px}#setup p{max-width:34ch;margin-top:12px;color:#cfc6b9}
+#beats{display:flex;gap:9px;margin:30px 0;height:44px;align-items:center;direction:rtl}#beats i{width:8px;height:26px;background:#2a2321;transform:skewX(-14deg)}#beats i.y{background:var(--bone);height:40px}
+#over{overflow-y:auto;justify-content:safe center;background:var(--ink)}
+#fs{font:400 84px/1 Rakkas,serif;margin:6px 0 2px}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,420px);margin-top:14px}#stats b{display:block;font-size:22px}#stats span{color:var(--dim);font-size:14px}
+#tip{max-width:36ch;margin-top:10px}.acts{display:grid;gap:10px;width:min(100%,420px);margin-top:18px}
+.plot{display:block;width:min(100%,320px);height:auto;margin-top:14px}
+</style>
+<div class="scr" id="play" hidden>
+<div class="hud"><button class="line" id="stop">إيقاف</button><div id="score">0</div><div id="life" role="img" aria-label="الجروح"><i></i><i></i><i></i></div></div>
+<div id="say"></div><div id="det"></div><div id="plotT"></div><div id="slash"></div>
+</div>
+<div class="scr" id="setup" hidden><h2 id="sT"></h2><p id="sP"></p><div id="beats"></div><button class="line" id="sX">إلغاء</button></div>
+<div class="scr" id="pause" style="z-index:12" hidden><h2>توقف القتال</h2><div class="acts"><button class="go" id="pGo">أكمل</button><button class="line" id="pEnd">الرئيسية</button></div></div>
+<div class="scr" id="over" hidden><p id="ot"></p><div id="fs"></div><p id="best"></p><div id="plotO" style="width:min(100%,320px)"></div><div id="stats"></div><p id="tip"></p><div class="acts"><button class="go" id="again">قاتل من جديد</button><button class="line" id="back">الرئيسية</button></div></div>
+<div class="lid" id="l1"></div><div class="lid" id="l2"></div>
+<div id="live" aria-live="assertive" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+
+<script>
+const HR={"q": 1.1677232658829217, "b": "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"};
+const $=i=>document.getElementById(i),TAU=Math.PI*2,rnd=(a,b)=>a+Math.random()*(b-a),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const DIRS=[0,45,90,135,180,225,270,315],NAME={0:'أمام',45:'أمام يمين',90:'يمين',135:'خلف يمين',180:'خلف',225:'خلف يسار',270:'يسار',315:'أمام يسار'};
+const nf=n=>Math.round(n).toLocaleString('en-US');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sada.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sada.'+k,JSON.stringify(v))}catch{}}};
+const angDiff=(a,b)=>((a-b+540)%360+360)%360-180;
+
+/* ───────── الصوت: كل ضربة تُحسب عينةً عينة ثم تُمرَّر على استجابة الأذنين المقاسة ───────── */
+let ctx=null,sr=48000,master,muf,dry,wet,irT,EAR,amb;
+function decodeIR(){
+  const b=atob(HR.b),n=b.length/2,d=new DataView(new ArrayBuffer(n*2));for(let i=0;i<b.length;i++)d.setUint8(i,b.charCodeAt(i));
+  const T0=128,K=n/T0,r=sr/44100;irT=Math.ceil(T0*r);EAR=[];
+  for(let k=0;k<K;k++){const s=new Float32Array(T0);for(let i=0;i<T0;i++)s[i]=d.getInt16((k*T0+i)*2,true)/32767*HR.q;
+    if(r===1){EAR.push(s);continue}
+    const o=new Float32Array(irT),c=Math.min(1,r);          // إعادة عيّنة بنافذة لانكزوس
+    for(let i=0;i<irT;i++){const x=i/r;let v=0;for(let j=Math.max(0,Math.ceil(x-10));j<=Math.min(T0-1,x+10);j++){const u=x-j;v+=s[j]*(u===0?c:Math.sin(Math.PI*u*c)/(Math.PI*u))*(u===0?1:Math.sin(Math.PI*u/10)/(Math.PI*u/10))}o[i]=v/r}
+    EAR.push(o)}
+}
+function earIR(az,out){const x=((az%360)+360)%360/5,i=Math.floor(x),f=x-i,a=EAR[i%72],b=EAR[(i+1)%72];for(let t=0;t<irT;t++)out[t]=a[t]*(1-f)+b[t]*f;return out}
+function conv(x,s,e,win,h,o){for(let i=Math.max(0,s);i<Math.min(x.length,e);i++){const v=win?x[i]*(1-Math.abs(i-(s+e)/2)/((e-s)/2)):x[i];if(v===0)continue;for(let t=0;t<irT;t++)o[i+t]+=v*h[t]}}
+// az رقم ثابت، أو دالة زمن تعيد الزاوية (0 أمام، 90 يمين، مع عقارب الساعة)
+function spat(x,az,pk){
+  const b=ctx.createBuffer(2,x.length+irT,sr),L=b.getChannelData(0),R=b.getChannelData(1),h=new Float32Array(irT);
+  if(typeof az==='number'){conv(x,0,x.length,0,earIR(-az,h),L);conv(x,0,x.length,0,earIR(az,h),R)}
+  else for(let H=256,s=-H;s<x.length;s+=H){const a=az((s+H)/sr);conv(x,s,s+2*H,1,earIR(-a,h),L);conv(x,s,s+2*H,1,earIR(a,h),R)}
+  if(pk){let m=1e-9;for(const d of[L,R])for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>m)m=v}m=pk/m;for(const d of[L,R])for(let i=0;i<d.length;i++)d[i]*=m}
+  return b}
+const zoneOf=th=>{const a=Math.abs(angDiff(th,0));return a<67?'gravel':a<113?'wood':'water'};
+const nz=()=>Math.random()*2-1;
+function hump(x,at,len,g,fc,hp){ // دفقة ضجيج قصيرة
+  const s=at*sr|0,n=len*sr|0,k=1-Math.exp(-TAU*fc/sr);let l=0;for(let i=0;i<n&&s+i<x.length;i++){const w=nz();l+=k*(w-l);const e=Math.min(1,i/(.0012*sr))*Math.exp(-5*i/n);x[s+i]+=(hp?w-l:l)*e*g}}
+function ring(x,at,f,dec,g){const s=at*sr|0;for(let i=0,ph=rnd(0,TAU);s+i<x.length;i++)x[s+i]+=Math.sin(ph+TAU*f*i/sr)*Math.exp(-i/(dec*sr))*Math.min(1,i/(.0006*sr))*g}
+function stepMono(zone){
+  const x=new Float32Array(sr*.34);
+  if(zone==='gravel'){for(let i=0;i<46;i++){const t=Math.random();hump(x,t*.1+(t>.6?.03:0),rnd(.004,.016),rnd(.12,.6),rnd(1800,4500),1)}hump(x,0,.07,.7,320,0)}
+  else if(zone==='wood'){ring(x,0,rnd(128,138),.07,.55);ring(x,0,rnd(290,310),.045,.4);ring(x,0,rnd(655,700),.022,.28);ring(x,.001,1480,.012,.2);hump(x,0,.012,.9,2600,1);hump(x,.05,.05,.12,3000,1)}
+  else{hump(x,0,.2,.8,2300,0);hump(x,.005,.13,.5,4200,1);hump(x,0,.05,.6,400,0);
+    for(let i=0;i<9;i++){const s=rnd(.02,.2)*sr|0,f=rnd(480,1300),n=rnd(.012,.04)*sr|0;let p=0;for(let j=0;j<n&&s+j<x.length;j++){p+=TAU*f*(1+1.2*j/n)/sr;x[s+j]+=Math.sin(p)*Math.sin(Math.PI*j/n)*.17}}}
+  return x}
+// صفير النصل: يعلو ويحتد حتى اللحظة D بالضبط
+function bladeMono(D){
+  const N=Math.round(D*sr),x=new Float32Array(N+Math.round(.09*sr));let a1,a2,a3,k,g,f,amp,hi,c1=0,c2=0,lp=0,ph=0,fl=0;const kl=1-Math.exp(-TAU*4800/sr);
+  for(let i=0;i<x.length;i++){
+    if(!(i&31)){const p=Math.min(1,i/N),d=3.2-2.85*Math.pow(p,1.35),v=.1+.9*Math.pow(p,1.7);
+      f=320*Math.pow(9.5,Math.pow(p,1.35));k=.62;g=Math.tan(Math.PI*f/sr);a1=1/(1+g*(g+k));a2=g*a1;a3=g*a2;
+      amp=Math.pow(.35/d,.82)*(.45+.55*v)*Math.min(1,i/(.03*sr));if(i>N)amp*=Math.exp(-(i-N)/(.013*sr));hi=.16+.7*v*v;fl=fl*.9+nz()*.1}
+    const w=nz(),v3=w-c2,v1=a1*c1+a2*v3,v2=c2+a2*c1+a3*v3;c1=2*v1-c1;c2=2*v2-c2;lp+=kl*(w-lp);
+    ph+=TAU*f*1.06*(1+fl*.12)/sr;x[i]=amp*(v1*k*1.5+(w-lp)*hi+Math.sin(ph)*.17)}
+  for(const[f0,d,q]of[[3150,.2,.05],[4730,.16,.045],[6420,.12,.035],[8260,.08,.03]])ring(x,.004,f0*rnd(.98,1.02),d,q);
+  return x}
+function clangMono(perfect){
+  const x=new Float32Array(sr*(perfect?1.5:.5)|0),f0=perfect?1245:905;
+  [[1,1],[1.503,.7],[2.07,.75],[2.74,.6],[3.46,.5],[4.23,.42],[5.41,.3],[6.7,.22]].forEach(([r,a],i)=>{const d=(perfect?.42:.1)/(1+i*.45);ring(x,0,f0*r,d,a*.17);ring(x,0,f0*r*1.0035,d*.9,a*.14)});
+  hump(x,0,.02,1,2500,1);if(!perfect){hump(x,.012,.11,.4,3000,1);ring(x,0,210,.05,.4)}return x}
+function hurtMono(){const x=new Float32Array(sr*.5|0);hump(x,0,.09,1.1,3200,1);hump(x,.02,.2,1.3,900,0);ring(x,.01,72,.12,.9);return x}
+function woodKnock(f=520){const x=new Float32Array(sr*.3|0);ring(x,0,f,.05,.6);ring(x,0,f*2.71,.02,.35);ring(x,0,f*1.52,.035,.3);hump(x,0,.006,.8,2500,1);return x}
+function drumMono(){const x=new Float32Array(sr*1.1|0);let p=0;for(let i=0;i<x.length;i++){const t=i/sr;p+=TAU*(62+60*Math.exp(-t*26))/sr;x[i]=Math.sin(p)*Math.exp(-t*4.2)*.95}hump(x,0,.03,.5,900,0);return x}
+
+async function boot(){
+  if(!ctx){
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+    ctx=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});sr=ctx.sampleRate;decodeIR();
+    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-5;lim.knee.value=3;lim.ratio.value=14;lim.attack.value=.002;lim.release.value=.09;
+    muf=ctx.createBiquadFilter();muf.type='lowpass';muf.frequency.value=20000;muf.Q.value=.4;
+    master=ctx.createGain();master.gain.value=.85;dry=ctx.createGain();wet=ctx.createGain();wet.gain.value=.085;
+    const rv=ctx.createConvolver();rv.normalize=false;rv.buffer=roomIR();
+    dry.connect(muf);wet.connect(rv).connect(muf);muf.connect(master).connect(lim).connect(ctx.destination);
+    ambience()}
+  if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,700))]);
+  clk.reset()}
+function roomIR(){const n=sr*.9|0,b=ctx.createBuffer(2,n,sr);for(let c=0;c<2;c++){const d=b.getChannelData(c);let l=0;
+  for(let i=0;i<n;i++){const t=i/sr;l+=.35*(nz()-l);d[i]=t<.009?0:l*Math.exp(-t*7.5)*.13}
+  for(let k=0;k<7;k++)d[(.011+k*.0063+Math.random()*.004)*sr|0]+=(Math.random()<.5?-1:1)*.5*Math.pow(.8,k)}return b}
+function loopNoise(sec,fn,ch=1){const n=sec*sr|0,x=sr*.5|0,b=ctx.createBuffer(ch,n,sr);for(let c=0;c<ch;c++){const o=b.getChannelData(c),s=new Float32Array(n+x);fn(s);for(let i=0;i<n;i++)o[i]=i<x?s[i]*Math.sqrt(i/x)+s[n+i]*Math.sqrt(1-i/x):s[i]}const s=ctx.createBufferSource();s.buffer=b;s.loop=true;return s}
+function ambience(){
+  amb=ctx.createGain();amb.gain.value=0;amb.connect(muf);
+  const wind=loopNoise(9,s=>{let a=0,b=0;for(let i=0;i<s.length;i++){const g=.55+.45*Math.sin(TAU*i/sr/9*2+1);a+=.028*(nz()-a);b+=.03*(a-b);s[i]=b*g*2.6}},2);
+  const water=loopNoise(5,s=>{let a=0;for(let i=0;i<s.length;i++){a+=.22*(nz()-a);s[i]=a*.05}for(let k=0;k<130;k++){const p=Math.random()*(s.length-4000)|0,f=rnd(500,1700),n=rnd(400,2200)|0;let ph=0;for(let j=0;j<n;j++){ph+=TAU*f*(1+.6*j/n)/sr;s[p+j]+=Math.sin(ph)*Math.sin(Math.PI*j/n)*.045}}});
+  // النهر خلفك دائمًا: مرساة ثابتة للاتجاه
+  const cv=ctx.createConvolver();cv.normalize=false;const b=ctx.createBuffer(2,irT,sr);b.copyToChannel(earIR(180,new Float32Array(irT)),0);b.copyToChannel(earIR(180,new Float32Array(irT)),1);cv.buffer=b;
+  const wg=ctx.createGain();wg.gain.value=.8;water.connect(cv).connect(wg).connect(amb);wind.connect(amb);wind.start();water.start()}
+const ambTo=(v,t=.6)=>amb&&amb.gain.setTargetAtTime(v,ctx.currentTime,t);
+function play(buf,at=0,g=1,rate=1,send=1){const s=ctx.createBufferSource(),n=ctx.createGain();s.buffer=buf;s.playbackRate.value=rate;n.gain.value=g;s.connect(n);n.connect(dry);if(send)n.connect(wet);const late=at?ctx.currentTime-at:0;if(late>.002)s.start(0,late*rate);else s.start(at||0);return{s,n,kill(){const t=ctx.currentTime;n.gain.cancelScheduledValues(t);n.gain.setTargetAtTime(0,t,.006);try{s.stop(t+.05)}catch{}}}}
+const bank={};
+function sfx(kind,th){const k=kind+th;return bank[k]||(bank[k]=spat(kind==='perfect'?clangMono(1):kind==='good'?clangMono(0):kind==='hurt'?hurtMono():kind==='knock'?woodKnock():kind==='tok'?woodKnock(330):drumMono(),th,{perfect:.8,good:.72,hurt:.85,drum:.7}[kind]||.5))}
+
+/* ───────── الساعة: ربط زمن اللمس بزمن السماع ───────── */
+const clk={a:[],reset(){this.a=[]},tick(){if(ctx&&ctx.state==='running'){this.a.push(performance.now()/1000-ctx.currentTime);if(this.a.length>150)this.a.shift()}},off(){if(!this.a.length)this.tick();return this.a.length?Math.min(...this.a):0}};
+const outLat=()=>ctx?(ctx.outputLatency||ctx.baseLatency||.02):.02;
+let mode=store.get('mode','swipe');
+function lat(){const c=store.get('lat.'+mode,null);if(!c)return outLat()+(mode==='motion'?.03:.01);const d=outLat()-c.o;return c.l+(Math.abs(d)>.05?d:0)}
+const heard=tPerf=>tPerf/1000-clk.off()-lat();     // لحظة الحدث كما سمعتها أذن اللاعب، بزمن الصوت
+
+/* ───────── صندوق الصد (hitbox): نافذة زمن × نافذة زاوية ───────── */
+// dt ثوانٍ (سالب = مبكر)، da درجات، W={t,tp,a,ap}
+function judge(dt,da,W){const T=Math.abs(dt),A=Math.abs(da);
+  if(T>W.t)return{ok:false,why:dt<0?'early':'late'};
+  if(A>W.a)return{ok:false,why:'dir'};
+  return{ok:true,perfect:T<=W.tp&&A<=W.ap,q:1-.5*T/W.t-.5*A/W.a}}
+function level(w){const m=mode==='motion',t=1-Math.pow(.86,w-1);
+  return{D:clamp(.94*Math.pow(.935,w-1),m?.52:.36,1),n:Math.min(16,5+w),
+    dirs:w<2?[90,270]:w<3?[0,90,270]:w<4?[0,90,180,270]:w<5?[0,45,90,180,270,315]:DIRS,
+    W:{t:.17-.08*t+(m?.03:0),tp:.05-.014*t+(m?.012:0),a:w<4?42:31,ap:15-4*t+(m?4:0)},
+    silent:w<6?0:Math.min(.6,.14*(w-5)),dbl:w<5?0:Math.min(.5,.12*(w-4)),curve:w<7?0:Math.min(.4,.1*(w-6))}}
+
+/* ───────── اللعبة ───────── */
+let G=null,timer=0;
+function newGame(train){return{train,score:0,life:3,combo:0,pstreak:0,maxc:0,wave:1,left:0,L:null,act:[],next:0,log:[],last:null,run:false,adj:0}}
+function spawn(){
+  const L=G.L,now=ctx.currentTime;let th;do th=L.dirs[Math.random()*L.dirs.length|0];while(L.dirs.length>2&&th===G.last&&Math.random()<.75);
+  const D=L.D,quiet=Math.random()<L.silent,set=[[prep(th,D,{quiet,curve:Math.random()<L.curve}),0]];G.last=th;G.left--;
+  if(G.left>0&&Math.random()<L.dbl){const o=L.dirs.filter(d=>Math.abs(angDiff(d,th))>=80),t2=o[Math.random()*o.length|0];set.push([prep(t2,D*.95,{quiet:true}),Math.max(D*.9,mode==='motion'?.75:.48)]);G.last=t2;G.left--}
+  // الجدولة بعد اكتمال الحساب حتى لا تتأخر لحظة الضربة أبدًا
+  const T=ctx.currentTime+.06+(quiet?.05:D)+D;for(const[s,d]of set)launch(s,T+d)}
+function prep(th,D,o={}){
+  const from=o.curve?th+(Math.random()<.5?-1:1)*110:th+(Math.random()<.5?-14:14);
+  const az=o.curve?t=>{const p=clamp(t/D/.72,0,1);return from+(th-from)*p*p*(3-2*p)}:t=>from+(th-from)*clamp(t/D,0,1);
+  const s={th,D,st:0,snd:[],blade:spat(bladeMono(D),az,.82),lunge:spat(stepMono(o.curve?zoneOf(from):zoneOf(th)),o.curve?from:th,.42),step:o.quiet?null:spat(stepMono(zoneOf(th)),th,.3)};
+  sfx('perfect',th);sfx('good',th);sfx('hurt',th);return s}
+function launch(s,T){s.T=T;s.snd=[play(s.blade,T-s.D),play(s.lunge,T-s.D)];if(s.step)s.snd.push(play(s.step,T-2*s.D));G.act.push(s)}
+function onSlash(ang,tPerf){
+  slashFx(ang);
+  if(S.cb){S.cb(ang,tPerf);return}
+  if(!G||!G.run)return;
+  const h=heard(tPerf),W=G.L.W;let b=null,bc=9;
+  for(const s of G.act){if(s.st)continue;const dt=h-s.T,E=Math.max(W.t,Math.min(.34,s.D*.5));if(dt<-E||dt>W.t)continue;const c=Math.abs(dt)/W.t;if(c<bc){bc=c;b=s}}
+  if(!b){play(whiff(ang),0,.3,1,0);return}
+  const dt=h-b.T,da=angDiff(ang,b.th),j=judge(dt,da,W);G.log.push({dt,da,th:b.th,r:j.ok?(j.perfect?2:1):0});
+  if(j.ok)parry(b,j,dt,da);else if(j.why==='early'){b.st=2;b.why='early';b.dt=dt;play(whiff(ang),0,.35,1,0);const at=Math.max(ctx.currentTime,b.T);b.snd.push(play(sfx('hurt',b.th),at,1));b.pre=true}
+  else hurt(b,j.why,dt,da)}
+const whiffs={};function whiff(a){const k=Math.round(((a%360)+360)%360/45)%8*45;if(!whiffs[k]){const x=new Float32Array(sr*.2|0);let l=0;for(let i=0;i<x.length;i++){const p=i/x.length;l+=(.08+.3*Math.sin(Math.PI*p))*(nz()-l);x[i]=l*Math.sin(Math.PI*p)**2*.7}whiffs[k]=spat(x,t=>k-40+80*clamp(t/.2,0,1))}return whiffs[k]}
+const off=(dt,da)=>`${Math.abs(dt)<.012?'في لحظتها':(dt<0?'مبكر ':'متأخر ')+Math.round(Math.abs(dt)*1000)+' مللي'} · انحراف ${Math.round(Math.abs(da))}°`;
+function parry(s,j,dt,da){
+  s.st=1;s.snd[0].kill();G.combo++;G.maxc=Math.max(G.maxc,G.combo);G.pstreak=j.perfect?G.pstreak+1:0;
+  const scale=[1,1.122,1.26,1.498,1.682][Math.min(4,(G.combo-1)/3|0)];
+  play(sfx(j.perfect?'perfect':'good',s.th),0,j.perfect?.95:.8,j.perfect?scale:1);
+  if(mode==='swipe')try{navigator.vibrate?.(j.perfect?[18,30,12]:14)}catch{}
+  const m=Math.min(5,1+(G.combo/6|0));G.score+=Math.round((60+90*j.q+(j.perfect?50:0))*m);
+  // موالفة طفيفة للتأخير من أول الصدات، بحد أقصى 35 مللي
+  if(G.log.length<=14&&Math.abs(G.adj+dt*.1)<.035){G.adj+=dt*.1;store.set('lat.'+mode,{l:lat()+dt*.1,o:outLat()})}
+  if(G.pstreak&&G.pstreak%8===0&&G.life<3&&!G.train){G.life++;play(sfx('tok',0),ctx.currentTime+.25,.7,1.5)}
+  hud(j.perfect?'مثالية':'صدّة',(G.train?NAME[s.th]+' · ':'')+off(dt,da)+(m>1?` · ×${m}`:''));if(G.train)drawPlot($('plotT'),G.log.slice(-24),G.L.W)}
+function hurt(s,why,dt,da){
+  s.st=3;if(!s.pre){s.snd[0].kill();play(sfx('hurt',s.th),0,1)}
+  const msg={early:['مبكر',`${NAME[s.th]} · سبقتها بـ ${Math.round(-dt*1000)} مللي`],late:['أصابتك',`جاءت من: ${NAME[s.th]}`],dir:['اتجاه خاطئ',`جاءت من: ${NAME[s.th]} · انحراف ${Math.round(Math.abs(da||0))}°`]}[why];
+  G.combo=0;G.pstreak=0;const t=ctx.currentTime;
+  if(!G.train){G.life--;muf.frequency.cancelScheduledValues(t);muf.frequency.setValueAtTime(700,t);muf.frequency.setTargetAtTime(20000,t+.5,.35);
+    for(let i=0;i<2;i++)play(sfx('drum',0),t+.35+i*.24,.35,1.15,0);if(mode==='swipe')try{navigator.vibrate?.(130)}catch{}}
+  hud(...msg);if(G.train)drawPlot($('plotT'),G.log.slice(-24),G.L.W);if(G.life<=0)end()}
+function hud(a,b){if(a!=null){$('say').textContent=a;$('det').textContent=b||''}$('score').textContent=G.train?'تدريب':nf(G.score);[...$('life').children].forEach((e,i)=>e.className=i<G.life?'':'off')}
+const tell=t=>{$('live').textContent=t};
+function tick(){
+  clk.tick();if(!G||!G.run)return;const now=ctx.currentTime,h=heard(performance.now());
+  for(const s of G.act){if(!s.st&&h>s.T+G.L.W.t+(mode==='motion'?.13:.06)){G.log.push({miss:1,th:s.th,r:0});hurt(s,'late');if(!G.run)return}
+    else if(s.st===2&&h>s.T){hurt(s,'early',s.dt);if(!G.run)return}}
+  const had=G.act.length;G.act=G.act.filter(s=>s.st===0||s.st===2);
+  if(had&&!G.act.length)G.next=now+(G.train?1.1:Math.max(.32,rnd(.5,1.3)*G.L.D+(G.combo?0:.55)));
+  if(!G.act.length&&now>=G.next){if(G.left>0)spawn();else waveUp()}}
+function waveUp(first){if(!first)G.wave++;G.L=level(G.wave);if(G.train)G.L={...G.L,D:.95,dirs:DIRS,n:1e9,W:{t:.17,tp:.05,a:31,ap:15},silent:0,dbl:0,curve:0};G.left=G.L.n;
+  const t=ctx.currentTime;if(!first){for(const[d,r]of[[.5,1],[1.0,1]])play(sfx('tok',90),t+d,.7,r)}
+  play(sfx('drum',0),t+(first?.7:2.1),.9);G.next=t+(first?1.8:3.2);const m=G.train?'أنصت':'الموجة '+G.wave;hud(m,'');tell(m)}
+async function begin(train){
+  const b=boot();if(mode==='motion'&&!await motionOn()){noMotion();return}await b;if(!store.get('lat.'+mode,null)){const ok=await setup();if(!ok){show('home');return}}
+  document.body.classList.add('shut');await wait(480);G=newGame(train);$('plotT').innerHTML='';$('say').textContent='';$('det').textContent='';$('life').style.visibility=train?'hidden':'';for(const d of DIRS)for(const k of['perfect','good','hurt'])sfx(k,d);show('play');document.body.classList.remove('shut');
+  clk.reset();ambTo(.5);muf.frequency.value=20000;try{lock=await navigator.wakeLock?.request('screen')}catch{}
+  G.run=true;waveUp(true)}
+let lock=null;
+function halt(){if(G){G.run=false;for(const s of G.act)s.snd.forEach(k=>k.kill());G.act=[]}try{lock?.release()}catch{}}
+async function end(){
+  const g=G;halt();const t=ctx.currentTime;play(spat(stepMono('gravel'),0,.6),t+.55,1,.6);play(sfx('drum',0),t+.6,1,.7);ambTo(.12,1);
+  const best=store.get('best.'+mode,0),nb=g.score>best;if(nb)store.set('best.'+mode,g.score);await wait(1500);
+  const ok=g.log.filter(x=>x.r),mean=(a,f)=>a.length?a.reduce((s,x)=>s+f(x),0)/a.length:0,bias=mean(ok,x=>x.dt)*1000;
+  $('ot').textContent='سقطت في الموجة '+g.wave;$('fs').textContent=nf(g.score);$('best').textContent=nb?'رقمك الأعلى حتى الآن':'أعلى نقاطك '+nf(best);
+  $('stats').innerHTML=[[ok.length,'صدّة'],[ok.filter(x=>x.r===2).length,'مثالية'],[g.maxc,'أطول سلسلة']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  const bad={};g.log.forEach(x=>{if(!x.r)bad[x.th]=(bad[x.th]||0)+1});const w=Object.entries(bad).sort((a,b)=>b[1]-a[1])[0];
+  $('tip').textContent=(ok.length>4?(Math.abs(bias)<12?'توقيتك متوازن. ':`تميل إلى ${bias<0?'التبكير':'التأخير'} بنحو ${Math.round(Math.abs(bias))} مللي. `):'')+(w?`أكثر جهة أصابتك: ${NAME[w[0]]}.`:'');
+  drawPlot($('plotO'),g.log,g.L.W);show('over');tell(`سقطت في الموجة ${g.wave}. نقاطك ${g.score}`);$('again').focus({preventScroll:true})}
+// لوح الدقة: الأفقي زمن، والعمودي زاوية، والمستطيلان هما صندوق الصد نفسه
+function drawPlot(el,log,W){const X=d=>160+clamp(d/W.t,-1.25,1.25)*112,Y=a=>85+clamp(a/W.a,-1.1,1.1)*54;
+  el.innerHTML=`<svg class="plot" viewBox="0 0 320 200" role="img" aria-label="لوح الدقة: توزيع صداتك حول لحظة الضربة وزاويتها"><rect x="${X(-W.t)}" y="${Y(-W.a)}" width="224" height="108" fill="#241e1c"/><rect x="${X(-W.tp)}" y="${Y(-W.ap)}" width="${X(W.tp)-X(-W.tp)}" height="${Y(W.ap)-Y(-W.ap)}" fill="#8c1612"/><path d="M160 24v122M41 85h238" stroke="#4a403b"/>${log.filter(x=>!x.miss).map(x=>`<circle cx="${X(x.dt).toFixed(1)}" cy="${Y(x.da).toFixed(1)}" r="4" fill="${x.r===2?'#efe7da':x.r?'#a89f94':'none'}" stroke="${x.r?'none':'#d9695c'}" stroke-width="2"/>`).join('')}<g fill="#a89f94" font-size="13" font-family="IBM Plex Sans Arabic,Tahoma" text-anchor="middle"><text x="62" y="166">مبكر</text><text x="258" y="166">متأخر</text><text x="160" y="166">لحظة الضربة</text><text x="160" y="190">نافذة ⁦±${Math.round(W.t*1000)}⁩ مللي و ⁦±${W.a}°⁩</text></g></svg>`}
+
+/* ───────── التحكم بالسحب ───────── */
+const SW={need:44,seg:34,gap:55};           // بكسل، بكسل، مللي ثانية
+const stamp=e=>{const n=performance.now(),t=e.timeStamp;return t>0&&t<=n+5&&n-t<400?t:n};
+const ptrs=new Map();
+function feed(p,x,y,t){
+  const l=p.a[p.a.length-1];
+  if(p.lock){ // بعد الصدة: ارفع إصبعك أو توقف لحظة لتجهز للتالية
+    if(l&&t-l[2]>SW.gap){p.lock=false;p.a=[]}else{p.a.push([x,y,t]);while(p.a.length>2&&t-p.a[0][2]>SW.gap)p.a.shift();const o=p.a[0];if(t-o[2]>=SW.gap*.8&&Math.hypot(x-o[0],y-o[1])<5){p.lock=false;p.a=[[x,y,t]]}return}}
+  p.a.push([x,y,t]);while(p.a.length>2&&t-p.a[0][2]>180)p.a.shift();
+  const o=p.a[0];if(Math.hypot(x-o[0],y-o[1])<SW.need)return;
+  let j=p.a.length-1;while(j>0&&Math.hypot(x-p.a[j][0],y-p.a[j][1])<SW.seg)j--;
+  const A=p.a[j],B=p.a[j+1]||[x,y,t],dA=Math.hypot(x-A[0],y-A[1]),dB=Math.hypot(x-B[0],y-B[1]),f=dA>dB?clamp((dA-SW.seg)/(dA-dB),0,1):0;
+  const sx=A[0]+(B[0]-A[0])*f,sy=A[1]+(B[1]-A[1])*f,st=A[2]+(B[2]-A[2])*f;
+  p.lock=true;p.a=[[x,y,t]];SW.at=[x,y];onSlash((Math.atan2(x-sx,-(y-sy))*180/Math.PI+360)%360,(st+t)/2)}
+for(const id of['play','setup']){const el=$(id);el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('button')||mode!=='swipe')return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch{}ptrs.set(e.pointerId,{a:[[e.clientX,e.clientY,stamp(e)]],lock:false})});
+  el.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const c=e.getCoalescedEvents?.()||[];for(const q of c.length?c:[e])feed(p,q.clientX,q.clientY,stamp(q))});
+  for(const n of['pointerup','pointercancel'])el.addEventListener(n,e=>ptrs.delete(e.pointerId));
+  el.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});el.addEventListener('touchstart',e=>{if(!e.target.closest('button'))e.preventDefault()},{passive:false});el.addEventListener('contextmenu',e=>e.preventDefault())}
+function slashFx(a){const s=$('slash');if($('play').hidden)return;const p=mode==='swipe'&&SW.at||[innerWidth/2,innerHeight/2],w=s.offsetWidth;s.style.left=p[0]-w/2+'px';s.style.top=p[1]+'px';const r=`rotate(${a-90}deg)`;s.getAnimations?.().forEach(x=>x.cancel());s.animate?.([{transform:r+' scaleX(.3)',opacity:.75},{transform:r+' scaleX(1)',opacity:0}],{duration:260,easing:'ease-out'})}
+const KEYS={ArrowUp:0,ArrowRight:90,ArrowDown:180,ArrowLeft:270,KeyW:0,KeyE:45,KeyD:90,KeyC:135,KeyS:180,KeyX:180,KeyZ:225,KeyA:270,KeyQ:315};
+addEventListener('keydown',e=>{if($('play').hidden&&$('setup').hidden)return;if(e.code==='Escape'){$('play').hidden?S.cancel?.():pause();return}if(e.repeat||!(e.code in KEYS))return;e.preventDefault();SW.at=null;onSlash(KEYS[e.code],stamp(e))});
+
+/* ───────── التحكم بتحريك الجوال ───────── */
+const mot={on:false,seen:false,sgn:store.get('sgn',1),th:store.get('mth',8),st:0,vx:0,vy:0,pk:0,tp:0,t0:0,tq:0,tf:-1e9,la:0,lt:0,buf:[],g:null};
+function motionSample(x,y,t){ // متر/ث²، مللي ثانية
+  const m=Math.hypot(x,y),dt=clamp((t-mot.lt)/1000,.001,.05);mot.lt=t;
+  if(mot.st===0){mot.buf.push([x,y,t,dt,m]);while(mot.buf.length&&t-mot.buf[0][2]>45)mot.buf.shift();
+    if(m>mot.th){mot.st=1;mot.vx=mot.vy=0;mot.pk=m;mot.tp=t;mot.t0=t;for(const b of mot.buf)if(b[4]>2){mot.vx+=b[0]*b[3];mot.vy+=b[1]*b[3]}mot.buf=[]}return}
+  if(mot.st===1){ // نجمع الاندفاعة الأولى فقط، قبل أن تبدأ فرملة اليد
+    const past=m<mot.pk*.6||t-mot.t0>110;if(!past){mot.vx+=x*dt;mot.vy+=y*dt;if(m>mot.pk){mot.pk=m;mot.tp=t}return}
+    const so=(screen.orientation?.angle??window.orientation??0),a=((Math.atan2(mot.vx,mot.vy)*180/Math.PI-so)%360+360)%360;
+    const back=t-mot.tf<520&&Math.abs(angDiff(a,mot.la))>125;   // رجوع اليد إلى مكانها ليس صدة
+    mot.st=2;mot.tq=t;if(back)return;mot.tf=t;mot.la=a;onSlash(a,mot.tp);return}
+  if(m>Math.min(5,mot.th*.6))mot.tq=t;if(t-mot.tq>70&&t-mot.tf>210)mot.st=0}
+function onMotion(e){
+  let a=e.acceleration,x,y;if(a&&a.x!=null){x=a.x;y=a.y}else{const g=e.accelerationIncludingGravity;if(!g||g.x==null)return;mot.g=mot.g||{x:g.x,y:g.y};mot.g.x+=.06*(g.x-mot.g.x);mot.g.y+=.06*(g.y-mot.g.y);x=g.x-mot.g.x;y=g.y-mot.g.y}
+  mot.seen=true;if(mode==='motion')motionSample(x*mot.sgn,y*mot.sgn,stamp(e))}
+let perms=null,mst=null;
+(async()=>{try{if(window.claude?.use){perms=await claude.use('permissions');mst=await perms?.state?.('motion')}}catch{}})();
+async function motionOn(){
+  if(mot.on)return true;
+  try{const D=window.DeviceMotionEvent;if(!D)return false;
+    if(perms&&mst!=='granted'){if(mst==='unavailable')return false;store.set('mode','motion');await perms.request(['motion']);try{mst=await perms.state('motion')}catch{}}
+    if(D.requestPermission&&await D.requestPermission()!=='granted')return false}catch{return false}
+  mot.seen=false;addEventListener('devicemotion',onMotion);for(let i=0;i<14&&!mot.seen;i++)await wait(100);
+  if(!mot.seen){removeEventListener('devicemotion',onMotion);return false}return mot.on=true}
+
+/* ───────── الضبط: يقيس تأخير السماعة + يدك بنفس حركة الصد ───────── */
+const S={cb:null,cancel:null};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function beatsUI(n){$('beats').innerHTML='<i></i>'.repeat(n)}
+async function setup(){
+  await boot();let dead=false;ambTo(.0,.2);show('setup');S.cancel=()=>{dead=true;S.cb=null};$('sX').onclick=S.cancel;
+  if(mode==='motion'){
+    $('sT').textContent='ادفع الجوال يمينًا';$('sP').textContent='أمسكه بثبات كمقبض السيف، وحين تسمع الطرقة عن يمينك ادفعه نحوها بنقرة سريعة، ثلاث مرات.';
+    let got=[];beatsUI(3);mot.sgn=1;mot.th=7;S.cb=a=>{const s=Math.abs(angDiff(a,90))<45?1:Math.abs(angDiff(a,270))<45?-1:0;if(!s){$('sP').textContent='الدفعة مائلة. حرّكه إلى اليمين مباشرة.';got=[]}else{if(got.length&&got[0].s!==s)got=[];got.push({s,p:mot.pk})}[...$('beats').children].forEach((e,i)=>e.className=i<got.length?'y':'')};
+    let nx=0;while(got.length<3&&!dead){if(ctx.currentTime>nx){play(sfx('knock',90),0,.9);nx=ctx.currentTime+1.7}await wait(60)}
+    S.cb=null;if(dead)return S.cancel=null,false;mot.sgn=got[0].s;const pk=got.map(g=>g.p).sort((a,b)=>a-b)[1];mot.th=clamp(pk*.38,5,14);store.set('sgn',mot.sgn);store.set('mth',mot.th);await wait(500)}
+  for(;;){
+    $('sT').textContent='اضبط إيقاعك';$('sP').textContent=(mode==='motion'?'ادفع الجوال في أي اتجاه':'اسحب بإصبعك في أي اتجاه')+' مع كل طرقة خشب. أنصت لأربع طرقات، ثم اضرب مع ثمانٍ. هذا يلغي تأخير السماعة.';
+    beatsUI(8);const I=.85,t0=ctx.currentTime+1.2,e=[],src=[];for(let i=0;i<12;i++)src.push(play(sfx(i<4?'tok':'knock',0),t0+i*I,.95));
+    S.cb=(a,tp)=>{const x=tp/1000-clk.off()-t0,k=Math.round((x-.12)/I),d=x-k*I;if(k>=3&&k<12){e.push(d);[...$('beats').children].forEach((b,i)=>b.className=i<e.length?'y':'')}};
+    while(ctx.currentTime<t0+11*I+.75&&!dead)await wait(60);S.cb=null;if(dead){src.forEach(s=>s.kill());S.cancel=null;return false}
+    const r=calc(e);if(r!=null){store.set('lat.'+mode,{l:r,o:outLat()});info();$('sT').textContent='أذنك جاهزة';$('sP').textContent=`التأخير المقاس ${Math.round(r*1000)} مللي ثانية، وسيُخصم من كل صدة.`;$('beats').innerHTML='';play(sfx('perfect',0),0,.8);await wait(1700);S.cancel=null;return true}
+    $('sT').textContent='مرة أخرى';$('sP').textContent=e.length<6?'لم ألتقط ضربات كافية. اضرب مرة واحدة مع كل طرقة.':'كان الإيقاع متفاوتًا. استبق الطرقة بأذنك، لا تنتظرها.';await wait(2600);if(dead){S.cancel=null;return false}}}
+function calc(e){if(e.length<6)return null;const s=[...e].sort((a,b)=>a-b),m=s[s.length>>1],k=s.filter(x=>Math.abs(x-m)<.09);const mad=[...e].map(x=>Math.abs(x-m)).sort((a,b)=>a-b)[e.length>>1];return k.length<5||mad>.055?null:k.reduce((a,b)=>a+b,0)/k.length}
+
+/* ───────── الواجهة ───────── */
+function show(id){for(const s of['play','setup','over','pause'])$(s).hidden=s!==id;$('home').inert=id!=='home';document.body.style.overflow=id==='home'?'':'hidden';if(id==='home')info()}
+function info(){const c=store.get('lat.'+mode,null),b=store.get('best.'+mode,0);$('info').textContent=[c?`تأخير سماعتك ${Math.round(c.l*1000)} مللي`:'السماعة السلكية أدق من البلوتوث',b?`أعلى نقاطك ${nf(b)}`:''].filter(Boolean).join(' · ');$('mSwipe').setAttribute('aria-pressed',mode==='swipe');$('mMotion').setAttribute('aria-pressed',mode==='motion')}
+function warn(t){$('warn').textContent=t;$('warn').hidden=!t}
+function noMotion(){setMode('swipe');warn('حساس الحركة غير متاح هنا. افتح الصفحة في متصفح جوالك (سفاري أو كروم) واسمح بالحركة. رجعتك الآن إلى سحب الإصبع.')}
+function setMode(m){mode=m;store.set('mode',m);warn('');info()}
+$('mSwipe').onclick=()=>setMode('swipe');$('mMotion').onclick=async()=>{setMode('motion');if(!await motionOn())noMotion()};
+let busy=false;const guard=f=>async()=>{if(busy)return;busy=true;try{await f()}finally{busy=false}};
+$('start').onclick=guard(()=>begin(false));$('train').onclick=guard(()=>begin(true));$('again').onclick=guard(()=>begin(false));
+$('calib').onclick=guard(async()=>{const b=boot();if(mode==='motion'&&!await motionOn())return noMotion();await b;await setup();show('home')});$('back').onclick=()=>{ambTo(0);show('home')};
+function pause(){if(!G||!G.run)return;halt();ambTo(.1);show('pause')}
+$('stop').onclick=()=>{if(G?.train){halt();ambTo(0);show('home')}else pause()};
+$('pEnd').onclick=()=>{halt();ambTo(0);show('home')};
+$('pGo').onclick=guard(async()=>{await boot();show('play');ambTo(.5);hud('أنصت','');G.left=Math.max(1,G.left);G.next=ctx.currentTime+1.4;G.run=true;try{lock=await navigator.wakeLock?.request('screen')}catch{}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();S.cancel?.();ctx?.suspend()}else ctx?.resume().then(()=>clk.reset())});
+$('ring').insertAdjacentHTML('beforeend',DIRS.map(d=>{const r=d%90?38.5:40,a=d*Math.PI/180;return`<button data-d="${d}" style="left:${50+r*Math.sin(a)}%;top:${50-r*Math.cos(a)}%">${NAME[d]}</button>`}).join(''));
+let demo=[];$('ring').onclick=async e=>{const b=e.target.closest('button');if(!b)return;await boot();demo.forEach(s=>s.kill());const th=+b.dataset.d,D=.85,p=prep(th,D),t=ctx.currentTime+.06;demo=[play(p.step,t),play(p.lunge,t+D),play(p.blade,t+D),play(sfx('good',th),t+2*D,.8)];
+  document.querySelectorAll('#ring .on').forEach(x=>x.classList.remove('on'));b.classList.add('on');setTimeout(()=>b.classList.remove('on'),D*2000+200)};
+{let s=7,r=()=>(s=s*16807%2147483647)/2147483647,o='';
+ for(let i=0;i<70;i++){const a=(r()-.5)*1.45,d=88+r()*102,x=200+d*Math.sin(a),y=200-d*Math.cos(a),w=3+r()*5;o+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${w.toFixed(1)}" ry="${(w*.7).toFixed(1)}" fill="${r()<.5?'#8d8479':'#c4bbaf'}"/>`}
+ for(const m of[1,-1])for(let i=0;i<6;i++){const x=200+m*(92+i*18),h=(x-200)*m*.98;o+=`<path d="M${x} ${200-h}V${200+h}" stroke="#4f2b20" stroke-width="2.5"/>`}
+ for(let i=0;i<6;i++){const y=284+i*18,h=(y-200)*.72;let p=`M${200-h} ${y}`;for(let k=0;k<4;k++)p+=`q${h/8} -9 ${h/4} 0t${h/4} 0`;o+=`<path d="${p}" fill="none" stroke="#6d929c" stroke-width="3" stroke-linecap="round"/>`}
+ $('tex').innerHTML=o}
+timer=setInterval(tick,12);show('home');
+</script>
+</body>
+</html>
